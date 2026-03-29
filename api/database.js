@@ -6,6 +6,7 @@ const db = mysql.createConnection({
   password: process.env.DB_PASSWORD || "1234##",
   database: process.env.DB_NAME || "inventory_system",
   port: process.env.DB_PORT || 3307,
+  connectTimeout: 5000,
   ssl: {
     minVersion: 'TLSv1.2',
     rejectUnauthorized: true

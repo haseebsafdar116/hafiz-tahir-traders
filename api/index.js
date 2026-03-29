@@ -55,7 +55,7 @@ app.post("/api/login", (req, res) => {
   const sql = "SELECT * FROM users WHERE email=? AND password=?";
 
   db.query(sql, [email, password], (err, result) => {
-    if (err) return res.status(500).send(err);
+    if (err) return res.status(500).json({ error: "Database Connection Failed", message: err.message, code: err.code, isHostLocal: process.env.DB_HOST ? false : true });
 
     if (result.length > 0) {
       const user = result[0];
