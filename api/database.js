@@ -1,6 +1,6 @@
 const mysql = require("mysql2");
 
-const db = mysql.createConnection({
+const db = mysql.createPool({
   host: process.env.DB_HOST || "localhost",
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "1234##",
@@ -8,17 +8,12 @@ const db = mysql.createConnection({
   port: process.env.DB_PORT || 3307,
   connectTimeout: 5000,
   multipleStatements: true,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
   ssl: {
     minVersion: 'TLSv1.2',
     rejectUnauthorized: true
-  }
-});
-
-db.connect((err) => {
-  if (err) {
-    console.log("Database connection failed:", err);
-  } else {
-    console.log("MySQL Connected Successfully");
   }
 });
 
