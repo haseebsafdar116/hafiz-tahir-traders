@@ -202,7 +202,8 @@
   flex-direction: column;
   box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
   border: 1px solid #e2e8f0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   height: 100%;
 }
 
@@ -340,13 +341,14 @@
 }
 
 .cart-footer {
-  padding: 20px;
+  padding: 15px 20px;
   border-top: 1px solid #f1f5f9;
   background: white;
+  flex-shrink: 0;
 }
 
 .settings-group {
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }
 
 .settings-label {
@@ -441,7 +443,7 @@
 
 .cart-summary {
   background: #f8fafc;
-  padding: 15px;
+  padding: 12px 15px;
   border-radius: 10px;
   margin-bottom: 15px;
   border: 1px solid #f1f5f9;
