@@ -17,6 +17,22 @@ app.get("/", (req, res) => {
   res.send("Inventory System Backend Running");
 });
 
+// ================= DB SETUP =================
+app.get("/api/setup-db", (req, res) => {
+  const fs = require('fs');
+  const path = require('path');
+  const schemaPath = path.join(__dirname, 'schema.sql');
+  
+  fs.readFile(schemaPath, 'utf8', (err, sqlString) => {
+    if (err) return res.status(500).json({ error: "Could not read schema.sql", details: err.message });
+    
+    db.query(sqlString, (dbErr, result) => {
+      if (dbErr) return res.status(500).json({ error: "Database setup failed", details: dbErr.message });
+      res.json({ message: "Database tables created and data inserted successfully!" });
+    });
+  });
+});
+
 // ================= JWT MIDDLEWARE =================
 function verifyToken(req, res, next) {
   // Support token from headers OR query params (for browser testing)
